@@ -31,16 +31,16 @@ EVRYTHING NEW ADDED NOW ON IS FROM SOURCE : THIS IS NOT A BUTTON ok*/
   --font-times: "Times New Roman", Georgia, Times, serif;
   --red: #660000; /* page background red from reference */
   --red-bright: #ff0000; /* hot link red */
-  --green: #33ff00; /* link green from reference */
+  --green: #53bb1e; /* link green from reference */
   --orange: #ff9900; /* cell accent from reference */
   --black: #000000;
   --white: #ffffff;
-  --grey: #666666;
+  --grey: #9fb0c9;
   --grey-light: #999999;
   --grey-pale: #cccccc;
   --border-thick: 5px solid #cccccc; /* thick table-style border */
   --border-med: 3px solid #cccccc;
-  --border-cell: 2px solid #33ff00; /* green cell borders */
+  --border-cell: 2px solid #4ad428; /* green cell borders */
 }
 
 /* basepage:
@@ -51,7 +51,7 @@ body {
   width: 100%;
   min-height: 100vh;
   background-color: var(--red);
-  color: #e90c0c;
+  color: #b71313;
   font-family: var(--font-mono);
   overflow-x: hidden;
 }
