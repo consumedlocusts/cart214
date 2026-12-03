@@ -10,7 +10,7 @@ class CardReading {
 
     //COVERS
     this.suitMeanings = {
-      Hearts: " the inner world —+- feelings, connection, and longing",
+      //Hearts: " the inner world —+- feelings, connection, and longing",
       Diamonds: " the material world —+- movement, exchange, and change",
       Clubs: " ambition and effort —+- work, friction, and growth",
       Spades: " difficulty and truth —+- loss, challenge, and hard knowledge",
