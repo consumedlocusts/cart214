@@ -31,10 +31,14 @@ class OneForth {
     this.fateClicked = [false, false, false];
     //final landing positions for the three cards after they deal out
     this.dealPositions = [
-      { left: 110, top: 190 },
-      { left: 260, top: 160 },
-      { left: 410, top: 190 },
+      { left: 50, top: 170 },
+      { left: 240, top: 130 },
+      { left: 430, top: 170 },
     ];
+    //card size multiplier: 1 = current size, 1.2 = 20% bigger. change this number
+    this.cardScale = 1;
+    this.cardBase = null; //original card size, read once
+    this.scaleShift = { dx: 0, dy: 0 };
     //this is JUST A LOGIC THING
     //this.scene = "start"; //tells what stage its in before the other things r read
     //IMPORTANT FOR WHEN  video paths r ready: note to replace
@@ -83,8 +87,8 @@ class OneForth {
     this.setScene("shuffleTell");
 
     //positioned upon the stage, css doing rest of work
-    this.deckEl.style.left = "260px";
-    this.deckEl.style.top = "220px";
+    this.deckEl.style.left = "240px";
+    this.deckEl.style.top = "138px";
     //makes it visible
     this.deckEl.style.display = "block";
     //updated text call w method
@@ -109,8 +113,8 @@ class OneForth {
       //css based
       this.cardEls[i].classList.remove("fate-read");
       //move all cards back to the deck center position
-      this.cardEls[i].style.left = "260px";
-      this.cardEls[i].style.top = "220px";
+      this.cardEls[i].style.left = "240px";
+      this.cardEls[i].style.top = "138px";
       //enables a clean like flip for now
       //find the inner flip container for this card then have the class "is-flipped" belongs on .flip-card-inner, not the outer container
       let inner = this.cardEls[i].querySelector(".flip-card-inner");
@@ -184,16 +188,19 @@ class OneForth {
     this.setScene("dealing");
     //looop again to pull the three of array
     for (let i = 0; i < this.cardEls.length; i++) {
-      this.cardEls[i].style.left = "260px";
-      this.cardEls[i].style.top = "220px";
+      this.cardEls[i].style.left = "240px";
+      this.cardEls[i].style.top = "138px";
       this.cardEls[i].style.display = "block";
     }
+    this.applyCardScale();
     this.setTell("a triad is drawn");
     //small delay so the browser paints the starting position before animating
     window.setTimeout(() => {
       for (let i = 0; i < this.cardEls.length; i++) {
-        this.cardEls[i].style.left = this.dealPositions[i].left + "px";
-        this.cardEls[i].style.top = this.dealPositions[i].top + "px";
+        this.cardEls[i].style.left =
+          this.dealPositions[i].left - this.scaleShift.dx + "px";
+        this.cardEls[i].style.top =
+          this.dealPositions[i].top - this.scaleShift.dy + "px";
       }
     }, 0);
 
@@ -262,6 +269,26 @@ class OneForth {
     //label randomiser its giving it a hand-placed, ritual feel uses the same Math.random()
     injectReadingLinks(cards);
   }
+  //makes the cards bigger by this.cardScale, keeping each card centred on its spot
+  applyCardScale() {
+    if (!this.cardBase) {
+      this.cardBase = {
+        w: this.cardEls[0].offsetWidth,
+        h: this.cardEls[0].offsetHeight,
+      };
+    }
+    if (this.cardBase.w === 0 || this.cardBase.h === 0) return;
+    let w = this.cardBase.w * this.cardScale;
+    let h = this.cardBase.h * this.cardScale;
+    for (let i = 0; i < this.cardEls.length; i++) {
+      this.cardEls[i].style.width = w + "px";
+      this.cardEls[i].style.height = h + "px";
+    }
+    this.scaleShift = {
+      dx: (w - this.cardBase.w) / 2,
+      dy: (h - this.cardBase.h) / 2,
+    };
+  }
   setTell(text) {
     //change the actual words displayed with this stuff
     this.tellEl.textContent = text;
@@ -284,13 +311,13 @@ class OneForth {
     //the many random positions tried until one doesnt over lap the card central area
     for (let attempt = 0; attempt < 60; attempt++) {
       let x = Math.floor(Math.random() * (640 - tellW - 20)) + 10;
-      let y = Math.floor(Math.random() * (640 - tellH - 20)) + 10;
+      let y = Math.floor(Math.random() * (500 - tellH - 20)) + 10;
       //card zones to avoid but text will appear everywhere else hopfully
       //better words its the rectangle representing the card spread zone that the teller text should avoid
-      let czL = 90;
-      let czT = 140;
-      let czR = 550;
-      let czB = 380;
+      let czL = 30;
+      let czT = 110;
+      let czR = 610;
+      let czB = 410;
       //rectangular overlap tester "is the teller box overlapping the card zone (which is these numbers)"
       //first calc this then negate with ! to getthe overlap
       let overlapCards = !(
