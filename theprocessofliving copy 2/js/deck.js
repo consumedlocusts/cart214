@@ -7,9 +7,9 @@ class Deck {
     //from soruce, the four suits with the leter file names (THESE ARE The temporary basic ones from a free png image foder souced online)
     this.suits = [
       //{ name: "Hearts", code: "_just" }, //unkown
-      { name: "Vearth", code: "vearth" }, //vearth
-      { name: "Justice", code: "justice" }, // justice
-      { name: "Mortality", code: "mortality" }, //mortality
+      { name: "Vearth", code: "verth" }, //vearth
+      { name: "Justice", code: "just" }, // justice
+      { name: "Mortality", code: "mort" }, //mortality
     ];
     //the 13 ranks
     this.ranks = [
@@ -43,7 +43,7 @@ class Deck {
         this.cards.push({
           suit: this.suits[i].name,
           rank: this.ranks[j].name,
-          code: this.ranks[j].code + this.suits[i].code,
+          code: this.suits[i].code + "-" + this.ranks[j].code,
           display: this.ranks[j].name + " of " + this.suits[i].name,
         });
       }
