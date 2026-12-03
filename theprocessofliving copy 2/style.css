@@ -212,6 +212,15 @@ on anywhere else, blcok removes extra bottom spacing and makes this a rectangle 
 /*deck image edit for tranform later */
 #deck-image {
   position: absolute;
+  width: 160px;
+  height: 224px;
+  cursor: pointer;
+  display: none;
+  left: 240px;
+  top: 138px;
+  transition: transform 0.15s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  /*position: absolute;
   width: 120px;
   height: 168px;
   cursor: pointer;
@@ -219,7 +228,7 @@ on anywhere else, blcok removes extra bottom spacing and makes this a rectangle 
   left: 260px;
   top: 220px;
   transition: transform 0.15s;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);*/
 }
 #deck-image:hover {
   transform: scale(1.04);
@@ -229,16 +238,27 @@ and the structure in html:
 */
 /* pos absolute on #future-stage w js the Outer container*/
 .flip-card {
-  position: absolute;
+  /*position: absolute;
   width: 120px;
   height: 168px;
-  display: none; /* hidden until FutureGame shows them */
-  left: 260px; /* start stacked at deck center and the js will move it*/
+  display: none;  hidden until FutureGame shows them 
+  left: 260px; start stacked at deck center and the js will move it
   top: 220px;
-  /* perspective gives the 3D depth effect, same as the W3Schools example */
+perspective gives the 3D depth effect, same as the W3Schools example 
   perspective: 1000px;
   cursor: pointer;
-  /*animate with transition left/top when js changes them*/
+ animate with transition left/top when js changes them
+  transition:
+    left 0.55s ease,
+    top 0.55s ease;*/
+  position: absolute;
+  width: 160px;
+  height: 224px;
+  display: none;
+  left: 240px;
+  top: 138px;
+  perspective: 1000px;
+  cursor: pointer;
   transition:
     left 0.55s ease,
     top 0.55s ease;
