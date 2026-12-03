@@ -23,9 +23,9 @@ class Deck {
       { name: "8", code: "8" },
       { name: "9", code: "9" },
       { name: "10", code: "10" },
-      { name: "Jack", code: "J" },
-      { name: "Queen", code: "queen" },
-      { name: "King", code: "king" },
+      { name: "jack", code: "jack" },
+      { name: "queen", code: "queen" },
+      { name: "king", code: "king" },
     ];
     //this.cards call for array of 52VVVV it is the final deck array
     this.cards = [];
