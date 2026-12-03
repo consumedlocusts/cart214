@@ -281,7 +281,7 @@ and the structure in html:
 .flip-card-back img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
   /*instead of contain , cover*/
 }
