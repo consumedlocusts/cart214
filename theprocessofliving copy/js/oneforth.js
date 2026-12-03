@@ -200,7 +200,7 @@ class OneForth {
     //wait for the CSS transition (0.55s) to finish before accepting clicks
     window.setTimeout(() => {
       this.setScene("waitReveal");
-      this.setTell("just one click");
+      this.setTell("fuel your destiny!!!!!!!");
     }, 750);
   }
 
@@ -267,9 +267,9 @@ class OneForth {
     this.tellEl.textContent = text;
     let colors = [
       "rgb(227,227,227)",
-      "rgb(255,220,100)",
-      "rgb(255,170,170)",
-      "rgb(170,215,255)",
+      "rgba(255, 196, 0, 1)",
+      "rgba(156, 0, 0, 1)",
+      "rgba(0, 135, 253, 1)",
     ];
     //randomise from these colors in da array
     let colorIndex = Math.floor(Math.random() * colors.length);

@@ -20,8 +20,8 @@ EVRYTHING NEW ADDED NOW ON IS FROM SOURCE : THIS IS NOT A BUTTON ok*/
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  margin: 1.5px;
+  padding: 2px;
 }
 /* new roots vars
    keeping these so js files can still reference --font-mono etc */
