@@ -118,7 +118,7 @@ class OneForth {
       inner.classList.remove("is-flipped");
       //restore the original back image instead
       let faceImg = this.cardEls[i].querySelector(".flip-card-back img");
-      faceImg.src = "assets/cards/BACK.png";
+      faceImg.src = "assets/cards/back.png";
     }
     //empty the lines (moved here instead)
     this.cardsLine.textContent = "";
